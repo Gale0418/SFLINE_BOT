@@ -307,3 +307,7 @@ Release certification 只有 `contents: read`，不會自己 commit、push main 
 
 
 - 2026-10-02 最終發布對帳：main `fa11654e8c52f425ce18cb74910e2d59d24c1772` 的 Main CI與Release certification成功（Linux1269 passed、83.99%coverage）；LB-008經Review結案、Task9/10 Done（90%）。code a3078f1與其後文件提交的執行內容相同，正式NAS已healthy。現行狀態以tasks.md及ST-029為準。
+
+## Science Vault Quiz Skill 維護
+
+獨立 Skill 版本提醒、驗證發布、更新與回滾：[Skill 維護指南](skills/science-vault-quiz/SKILL-MAINTENANCE.md)。不會更新 LINE Bot runtime、資料庫或部署。

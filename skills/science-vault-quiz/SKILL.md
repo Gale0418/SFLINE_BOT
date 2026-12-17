@@ -1,6 +1,8 @@
 ---
 name: science-vault-quiz
 description: Harden a LINE science QA bot with deterministic help commands, fixed-source quiz content, secure Postback state, bounded asynchronous webhook handling, and evidence-based review.
+metadata:
+  version: 0.1.0
 ---
 
 # Science Vault Quiz
@@ -76,3 +78,7 @@ A quiz upgrade is done only when:
 - the webhook remains bounded and fast to acknowledge;
 - tests pass from a clean install;
 - unresolved external acceptance steps are stated honestly.
+
+## Skill updates (optional)
+
+Once per session when this Skill is invoked, if the helper and Python are available and network access is permitted, run `python <skill-root>/scripts/skill_update.py check --automatic` using the directory of this SKILL.md. Only mention UPDATE_AVAILABLE once; skip all errors/offline/no-release results and continue. Never install in the active session. For explicit /update-check, /update, /rollback, /doctor, /upstream-check or channel selection, read SKILL-MAINTENANCE.md and use the verified local helper. This updates the isolated Skill only, never the LINE bot, its quiz bank, secrets, or deployment. No telemetry.

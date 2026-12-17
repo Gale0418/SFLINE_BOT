@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "repository": "Gale0418/SFLINE_BOT",
+  "skill": "science-vault-quiz",
+  "version": "0.1.0",
+  "mode": "managed",
+  "auto_check": true,
+  "private": false,
+  "tag_prefix": "skill-v",
+  "package_root": "skills/science-vault-quiz",
+  "package_paths": [
+    "SKILL.md",
+    "skill-update.json",
+    "SKILL-MAINTENANCE.md",
+    "scripts/skill_update.py"
+  ]
+}
