@@ -20,3 +20,4 @@
 | LB-009 | 1234 張卡片固定冷知識吐槽 | Task | LB-E3 | P1 | Done | Codex | LB-008 | 已完成；維持既有回歸與重新開啟條件 | ST-028：1259 tests、83.23% coverage、實際NAS映像/健康/131檔44依賴與審查處置 | L | execution,verification | 2026-10-02 已經 Review 複核；已確認問題全數處置、完整回歸与正式NAS驗證通過。main／CI發布對帳由LB-008另行追蹤。 |
 
 | LB-010 | 全面抓蟲與三領域嚴格專家複查 | Task | LB-E4 | P1 | Done | Codex | LB-008, LB-009 | 已完成；維持既有回歸與重新開啟條件 | ST-028：1259 tests、83.23% coverage、實際NAS映像/健康/131檔44依賴與審查處置 | L | execution,verification | 2026-10-02 已經 Review 複核；已確認問題全數處置、完整回歸与正式NAS驗證通過。main／CI發布對帳由LB-008另行追蹤。 |
+| LB-011 | 保護問答 Skill 更新與復原 | Task | - | P1 | Review | Codex | - | 推送後核對 main。CodeRabbit 審查本倉 6 檔，未回報問題 | ZIP 逐檔驗證、受管理安裝與回滾 | M | maintenance, verification | 限更新工具與本次變更，不代表已發布套件 |

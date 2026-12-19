@@ -310,4 +310,4 @@ Release certification 只有 `contents: read`，不會自己 commit、push main 
 
 ## Science Vault Quiz Skill 維護
 
-獨立 Skill 版本提醒、驗證發布、更新與回滾：[Skill 維護指南](skills/science-vault-quiz/SKILL-MAINTENANCE.md)。不會更新 LINE Bot runtime、資料庫或部署。
+[更新或回滾獨立問答 Skill](skills/science-vault-quiz/SKILL-MAINTENANCE.md) 不會更動 LINE Bot、資料庫或部署。
