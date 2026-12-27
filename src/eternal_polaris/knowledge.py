@@ -38,13 +38,22 @@ def _bounded_query(text: str, *, limit: int = 320) -> str:
 
 
 def _features(text: str) -> Counter[str]:
-    value = _normalize(text)
+    return _normalized_features(_normalize(text))
+
+
+def _normalized_features(value: str) -> Counter[str]:
     features: Counter[str] = Counter()
     for index in range(max(0, len(value) - 1)):
         features[value[index : index + 2]] += 1
     if len(value) == 1:
         features[value] += 1
     return features
+
+
+def _search_terms(card: KnowledgeCard) -> tuple[tuple[str, Counter[str]], ...]:
+    # Different spellings can normalize to the same term. Keep the card itself intact.
+    terms = dict.fromkeys(_normalize(text) for text in (card.canonical_question, *card.aliases))
+    return tuple((term, _normalized_features(term)) for term in terms if term)
 
 
 def _cosine(left: Counter[str], right: Counter[str]) -> float:
@@ -62,17 +71,7 @@ class KnowledgeBase:
         self.by_id = {card.id: card for card in cards}
         if len(self.by_id) != len(cards):
             raise KnowledgeError("知識卡 ID 不可重複")
-        self._search_rows = tuple(
-            (
-                card,
-                tuple(
-                    (_normalize(text), _features(text))
-                    for text in (card.canonical_question, *card.aliases)
-                    if _normalize(text)
-                ),
-            )
-            for card in cards
-        )
+        self._search_rows = tuple((card, _search_terms(card)) for card in cards)
         exact_matches: dict[str, KnowledgeCard | None] = {}
         feature_index: dict[str, set[int]] = {}
         containment_index: dict[str, list[tuple[str, KnowledgeCard]]] = {}
@@ -105,14 +104,20 @@ class KnowledgeBase:
         cards: list[KnowledgeCard] = []
         for index, item in enumerate(raw):
             try:
+                if not isinstance(item, dict):
+                    raise ValueError("知識卡必須是物件")
+                for field in ("aliases", "facts"):
+                    values = item[field]
+                    if not isinstance(values, list) or not all(isinstance(v, str) for v in values):
+                        raise ValueError(f"{field} 必須是文字陣列")
                 cold_joke = item.get("cold_joke", "")
                 if not isinstance(cold_joke, str) or len(cold_joke.strip()) > 100:
                     raise ValueError("冷笑話必須是最多100字的文字")
                 card = KnowledgeCard(
                     id=str(item["id"]).strip(),
                     canonical_question=str(item["canonical_question"]).strip(),
-                    aliases=tuple(str(x).strip() for x in item["aliases"] if str(x).strip()),
-                    facts=tuple(str(x).strip() for x in item["facts"] if str(x).strip()),
+                    aliases=tuple(x.strip() for x in item["aliases"] if x.strip()),
+                    facts=tuple(x.strip() for x in item["facts"] if x.strip()),
                     label=ScienceLabel(item["label"]),
                     source_name=str(item["source_name"]).strip(),
                     source_url=str(item["source_url"]).strip(),
