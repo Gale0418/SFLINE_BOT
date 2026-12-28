@@ -129,22 +129,22 @@ jobs:
               'docs/fun-science.md',
               'docs/science-history.md',
               'tests/test_fun_science.py',
-              '.github/workflows/ci.yml',
-              '.github/workflows/certify-final-science-vault.yml',
           }
           assert all((root / path).is_file() for path in required)
 
-          # Only persistent validation workflows may remain. Old bootstrap,
-          # publish, tag-moving and self-modifying finalizers are forbidden.
+          # Skill OTA validates on push/PR. Publishing requires a manual
+          # opt-in on the default branch. Reject any other workflow.
           workflow_dir = root / '.github/workflows'
           workflow_names = {
               path.name
               for pattern in ('*.yml', '*.yaml')
               for path in workflow_dir.glob(pattern)
+              if path.is_file()
           }
           assert workflow_names == {
               'ci.yml',
               'certify-final-science-vault.yml',
+              'skill-ota.yml',
           }, workflow_names
 
           config_text = (root / 'src/eternal_polaris/config.py').read_text(encoding='utf-8')
