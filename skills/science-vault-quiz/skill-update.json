@@ -9,6 +9,7 @@
   "tag_prefix": "skill-v",
   "package_root": "skills/science-vault-quiz",
   "package_paths": [
+    "LICENSE",
     "SKILL.md",
     "skill-update.json",
     "SKILL-MAINTENANCE.md",
